@@ -1,0 +1,37 @@
+{
+  "name": "markdown-enhancer",
+  "displayName": "Markdown Enhancer",
+  "description": "Enhances Markdown preview with GitHub-like styles, custom syntax (alerts, spoilers), emoji, and Mermaid diagrams.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "markdown.previewStyles": [
+      "./styles/github-style.css"
+    ],
+    "markdown.previewScripts": [
+      "./scripts/preview.js"
+    ],
+    "markdown.markdownItPlugins": true
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "20.x",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "markdown-it-container": "^3.0.0",
+    "markdown-it-emoji": "^3.0.0"
+  }
+}
